@@ -1,0 +1,202 @@
+/* Pengaturan Umum */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 1 & 2. Header dengan Flexbox & Navigasi Konsisten */
+header {
+    background-color: #176b5b;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    gap: 20px; /* Jarak antar menu navigasi yang konsisten */
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f39c12;
+}
+
+/* Banner */
+.banner {
+    position: relative;
+    text-align: center;
+    background-color: #104d43;
+    color: white;
+}
+
+.banner img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    opacity: 0.6;
+    display: block;
+}
+
+.banner-teks {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+}
+
+.banner-teks h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* Section Produk */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.judul-section {
+    text-align: center;
+    color: #176b5b;
+    margin: 20px 0 10px;
+}
+
+/* 3. Daftar Produk dengan CSS Grid (Desktop: 3 Kolom) */
+.daftar-produk {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+/* 4 & 6. Kartu Produk (Box Model, Border Radius, Shadow) */
+.produk {
+    background-color: white;
+    padding: 15px;             /* Box Model: Padding */
+    border: 1px solid #ddd;    /* Box Model: Border */
+    margin: 5px;               /* Box Model: Margin */
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.produk img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.produk h3 {
+    color: #176b5b;
+    margin: 12px 0 8px;
+}
+
+.produk p.harga {
+    font-weight: bold;
+    color: #e67e22;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.produk button {
+    background-color: #176b5b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* 5. Efek Hover pada Kartu, Gambar, dan Tombol */
+.produk:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.produk:hover img {
+    transform: scale(1.05);
+}
+
+.produk button:hover {
+    background-color: #104d43;
+}
+
+/* Info Section & Footer */
+.info-section {
+    background-color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.info-section h2 {
+    color: #176b5b;
+    margin-bottom: 10px;
+}
+
+footer {
+    background-color: #176b5b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* 7. Website Responsif */
+/* Tampilan Tablet (Maksimal 768px -> 2 Kolom) */
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .daftar-produk {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tampilan Smartphone (Maksimal 480px -> 1 Kolom) */
+@media screen and (max-width: 480px) {
+    .daftar-produk {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+}
